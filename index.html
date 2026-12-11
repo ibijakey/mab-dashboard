@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>MoMo MAB Performance Report: December 2026</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{--navy:#0A1628;--yellow:#FFCB00;--border:#e4e9f2;--muted:#8899bb;--green:#1a7a3c;--red:#e53935;--amber:#b87d00;--ltbg:#f5f7fb;}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:#eef1f7;color:var(--navy);}
+.nav{background:var(--navy);position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 28px;border-bottom:3px solid var(--yellow);}
+.nav-brand-title{font-size:13px;font-weight:600;color:#fff;padding:12px 0 2px;}
+.nav-brand-sub{font-size:10px;color:var(--muted);padding-bottom:12px;}
+.nav-tabs{display:flex;}
+.nav-tab{padding:14px 22px;font-size:12px;font-weight:500;color:var(--muted);cursor:pointer;border:none;background:none;letter-spacing:.3px;position:relative;transition:color .15s;font-family:inherit;}
+.nav-tab:hover{color:#fff;}
+.nav-tab.active{color:var(--yellow);}
+.nav-tab.active::after{content:'';position:absolute;bottom:-3px;left:0;right:0;height:3px;background:var(--yellow);}
+.nav-meta{font-size:10px;color:var(--muted);}
+.page{display:none;max-width:1120px;margin:24px auto;padding:0 16px 48px;}
+.page.active{display:block;}
+.report{background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 2px 12px rgba(10,22,40,.1);}
+.rpt-header{background:var(--navy);padding:18px 28px 14px;display:flex;justify-content:space-between;align-items:center;gap:16px;}
+.rpt-header h1{font-size:19px;font-weight:500;color:#fff;letter-spacing:-.2px;}
+.rpt-header-sub{font-size:11px;color:var(--muted);margin-top:3px;}
+.rpt-header-right{text-align:right;}
+.rpt-period{font-size:10px;color:var(--muted);}
+.rpt-edition{font-size:14px;color:var(--yellow);font-weight:600;margin-top:2px;}
+.rpt-edition-sub{font-size:10px;color:var(--muted);margin-top:1px;}
+.mtd-pill{display:inline-block;background:rgba(255,203,0,.18);color:var(--yellow);font-size:10px;font-weight:600;padding:1px 8px;border-radius:3px;margin-left:8px;vertical-align:middle;letter-spacing:.6px;}
+.yellow-rule{height:3px;background:var(--yellow);}
+.caveat{background:#fff8e1;border-bottom:1px solid #f3e2a6;padding:9px 28px;font-size:11px;color:#7a5a00;line-height:1.5;}
+.caveat b{font-weight:600;}
+.kpi-strip{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border);}
+.kpi{padding:16px 20px 14px;border-right:1px solid var(--border);}
+.kpi:last-child{border-right:none;}
+.kpi-lbl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.9px;line-height:1.4;height:30px;display:flex;align-items:flex-start;}
+.kpi-val{font-size:32px;font-weight:500;color:var(--navy);line-height:1;margin:4px 0;}
+.kpi-sub{font-size:12px;line-height:1.4;}
+.kpi-bar{height:4px;background:var(--border);border-radius:2px;margin-top:10px;}
+.kpi-fill{height:4px;border-radius:2px;}
+.up{color:var(--green);} .dn{color:var(--red);} .mu{color:var(--muted);}
+.callout-band{background:var(--navy);padding:20px 28px 22px;}
+.cb-label{font-size:10px;font-weight:600;color:var(--yellow);text-transform:uppercase;letter-spacing:1.2px;display:flex;align-items:center;gap:8px;margin-bottom:14px;}
+.cb-label::before{content:'';display:block;width:3px;height:13px;background:var(--yellow);border-radius:2px;}
+.cb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.cb-card{border-left:3px solid transparent;border-radius:0 6px 6px 0;padding:13px 15px;}
+.cb-card.g{background:#0d1f12;border-color:#2e9e50;}
+.cb-card.w{background:#1e1a08;border-color:var(--yellow);}
+.cb-card.r{background:#1e0c0c;border-color:var(--red);}
+.cb-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;gap:8px;}
+.cb-badge{font-size:10px;font-weight:600;padding:2px 8px;border-radius:3px;text-transform:uppercase;letter-spacing:.4px;white-space:nowrap;}
+.bg{background:#2e9e50;color:#fff;} .bw{background:var(--yellow);color:var(--navy);} .br{background:var(--red);color:#fff;}
+.cb-mkt{font-size:10px;color:var(--muted);font-weight:500;text-align:right;}
+.cb-title{font-size:13px;font-weight:600;color:#fff;margin-bottom:5px;line-height:1.35;}
+.cb-body{font-size:11px;color:#adbbd4;line-height:1.55;}
+.cb-chip{display:inline-block;margin-top:8px;font-size:11px;font-weight:500;padding:2px 9px;border-radius:3px;background:rgba(255,203,0,.12);color:var(--yellow);}
+.section{padding:16px 24px 18px;border-bottom:1px solid var(--border);}
+.panel-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;}
+.panel-title{font-size:12px;font-weight:600;color:var(--navy);display:flex;align-items:center;gap:7px;}
+.panel-rule{width:3px;height:13px;background:var(--yellow);border-radius:2px;flex-shrink:0;}
+.legend-inline{font-size:10px;color:var(--muted);display:flex;gap:12px;align-items:center;flex-wrap:wrap;}
+.tbl{width:100%;border-collapse:collapse;font-size:12px;}
+.tbl th{font-size:10px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);font-weight:500;padding:4px 6px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap;}
+.tbl th:first-child{text-align:left;}
+.tbl td{padding:5px 6px;border-bottom:.5px solid #f1f4f9;vertical-align:middle;font-variant-numeric:tabular-nums;}
+.tbl td:not(:first-child){text-align:right;}
+.tbl tr:hover td{background:#fffdf0;}
+.rank-n{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;background:var(--navy);color:var(--yellow);border-radius:3px;font-size:9px;font-weight:600;}
+.rank-s{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;background:var(--yellow);color:var(--navy);border-radius:3px;font-size:11px;}
+.mkt-name{font-weight:500;}
+.mkt-date{display:block;font-size:9px;color:var(--muted);padding-left:22px;margin-top:1px;}
+.mkt-date.old{color:var(--amber);font-weight:600;}
+.seg-pip{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px;vertical-align:middle;}
+.col-base{color:#7a8aaa;}
+.ach-ok{color:var(--green);font-weight:600;}.ach-md{color:var(--amber);font-weight:600;}.ach-lo{color:var(--red);font-weight:600;}
+.tot-row td{font-weight:600;border-top:1.5px solid var(--navy);background:var(--ltbg);padding:6px 6px;}
+.val-badge{display:inline-block;background:rgba(184,125,0,.15);color:var(--amber);font-size:9px;font-weight:600;padding:1px 6px;border-radius:3px;margin-left:4px;letter-spacing:.3px;}
+.pend-badge{display:inline-block;background:#f0f3f8;color:var(--muted);font-size:9px;font-weight:600;padding:1px 6px;border-radius:3px;}
+.detail-row{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--border);}
+.detail-panel{padding:14px 24px 18px;}
+.detail-panel:first-child{border-right:1px solid var(--border);}
+.sub-lbl{font-size:10px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);font-weight:500;margin:6px 0 4px;}
+.impact-row{display:flex;align-items:center;gap:6px;padding:4px 7px;border-radius:4px;margin-bottom:3px;font-size:11.5px;}
+.impact-row.pos{background:#f0f9f3;} .impact-row.neg{background:#fef2f2;} .impact-row.flat{background:var(--ltbg);}
+.impact-mkt{flex:1;font-weight:500;}
+.impact-val.pos{color:var(--green);font-weight:600;} .impact-val.neg{color:var(--red);font-weight:600;} .impact-val.flat{color:var(--muted);font-weight:600;}
+.impact-pct{font-size:10px;color:#999;margin-left:2px;}
+.contrib-row{display:flex;align-items:center;gap:8px;margin-bottom:7px;}
+.contrib-name{font-size:11.5px;font-weight:500;width:88px;flex-shrink:0;}
+.contrib-wrap{flex:1;height:18px;background:var(--border);border-radius:3px;overflow:hidden;}
+.contrib-fill{height:100%;border-radius:3px;display:flex;align-items:center;justify-content:flex-end;padding-right:6px;}
+.rpt-footer{background:var(--navy);padding:10px 28px;display:flex;justify-content:space-between;align-items:center;gap:12px;}
+.rpt-footer span{font-size:11px;color:var(--muted);}
+.mtn-tag{color:var(--yellow);font-weight:600;}
+.up-body{display:grid;grid-template-columns:3fr 2fr;border-bottom:1px solid var(--border);}
+.up-panel{padding:18px 24px;}
+.up-panel:first-child{border-right:1px solid var(--border);}
+.legend-row{display:flex;gap:14px;margin-bottom:10px;font-size:11px;color:#666;}
+.ldot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:3px;vertical-align:middle;}
+.chart-note{font-size:10px;color:var(--muted);margin-bottom:8px;}
+@media (max-width:820px){
+  .kpi-strip{grid-template-columns:repeat(2,1fr);}
+  .kpi:nth-child(2){border-right:none;}
+  .cb-grid{grid-template-columns:1fr;}
+  .detail-row,.up-body{grid-template-columns:1fr;}
+  .detail-panel:first-child,.up-panel:first-child{border-right:none;border-bottom:1px solid var(--border);}
+  .nav{flex-wrap:wrap;padding:0 16px;}
+  .nav-meta{display:none;}
+  .rpt-header{flex-direction:column;align-items:flex-start;}
+  .rpt-header-right{text-align:left;}
+  .tbl-scroll{overflow-x:auto;}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div>
+    <div class="nav-brand-title">MoMo by MTN &middot; Performance Report</div>
+    <div class="nav-brand-sub">December 2026 &middot; 13 Operating Companies &middot; Data as at 9 Dec (most markets)</div>
+  </div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="show('p1',this)">MTD</button>
+    <button class="nav-tab" onclick="show('p2',this)">Month on Month</button>
+    <button class="nav-tab" onclick="show('p3',this)">Unique Payers</button>
+  </div>
+  <div class="nav-meta">Confidential &middot; Board Report</div>
+</nav>
+
+<!-- ================= TAB 1: MTD ================= -->
+<div id="p1" class="page active">
+<div class="report">
+  <div class="rpt-header">
+    <div>
+      <h1>MAB Overview <span class="mtd-pill">MTD</span></h1>
+      <div class="rpt-header-sub">Monthly Active Base &middot; MoMo by MTN &middot; 13 Operating Companies</div>
+    </div>
+    <div class="rpt-header-right">
+      <div class="rpt-period">Reporting period</div>
+      <div class="rpt-edition">MTD December 2026</div>
+      <div class="rpt-edition-sub">vs End November 2026 &middot; Data as at 9 Dec</div>
+    </div>
+  </div>
+  <div class="yellow-rule"></div>
+  <div class="caveat"><b>Data dates vary.</b> Nine markets are refreshed to 9 December. South Sudan (1 Dec), South Africa (2 Dec), Cote d'Ivoire (6 Dec) and Cameroon (7 Dec) lag and are highlighted in the table below.</div>
+
+  <div class="kpi-strip">
+    <div class="kpi">
+      <div class="kpi-lbl">Group MAB</div>
+      <div class="kpi-val">2.654M</div>
+      <div class="kpi-sub dn">&#9660; &minus;27.7K (&minus;1.0%) vs November end</div>
+      <div class="kpi-bar"><div class="kpi-fill" style="width:95%;background:var(--green);"></div></div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-lbl">Budget achievement</div>
+      <div class="kpi-val">95%</div>
+      <div class="kpi-sub mu">November close 96%, a 2026 high</div>
+      <div class="kpi-bar"><div class="kpi-fill" style="width:95%;background:var(--green);"></div></div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-lbl">Markets growing MTD</div>
+      <div class="kpi-val">7 / 13</div>
+      <div class="kpi-sub mu">Target 11/13 &middot; met in November</div>
+      <div class="kpi-bar"><div class="kpi-fill" style="width:54%;background:var(--yellow);"></div></div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-lbl">Markets above budget</div>
+      <div class="kpi-val">7 / 13</div>
+      <div class="kpi-sub up">SS &middot; CB &middot; GH &middot; RW &middot; CMR &middot; UG &middot; LI</div>
+      <div class="kpi-bar"><div class="kpi-fill" style="width:54%;background:var(--yellow);"></div></div>
+    </div>
+  </div>
+
+  <div class="callout-band">
+    <div class="cb-label">December 2026: position at 9 December</div>
+    <div class="cb-grid">
+      <div class="cb-card g">
+        <div class="cb-top"><span class="cb-badge bg">Milestone</span><span class="cb-mkt">Portfolio</span></div>
+        <div class="cb-title">Seven markets above annual budget</div>
+        <div class="cb-body">South Sudan 139%, Congo-Brazzaville 137%, Ghana 115%, Rwanda 114%, Cameroon 113%, Uganda 112% and Liberia 104%. This compares with four at the October MTD reading. Zambia, above budget at the November close, is just below at 98%.</div>
+        <span class="cb-chip">7/13 above budget &middot; group 95%</span>
+      </div>
+      <div class="cb-card w">
+        <div class="cb-top"><span class="cb-badge bw">Watch</span><span class="cb-mkt">Portfolio</span></div>
+        <div class="cb-title">Group 27.7K below a record November close</div>
+        <div class="cb-body">Group at 2,654,325 vs 2,682,025 at November end, with 7 of 13 markets growing. Uganda, Benin and Zambia together are down 47.9K, more than the entire group decline. The other ten markets are net positive by 20.2K.</div>
+        <span class="cb-chip">&minus;27.7K MTD &middot; 7/13 growing</span>
+      </div>
+      <div class="cb-card w">
+        <div class="cb-top"><span class="cb-badge bw">Validate</span><span class="cb-mkt">Uganda</span></div>
+        <div class="cb-title">Uganda's step-down has not reversed</div>
+        <div class="cb-body">Uganda fell from 318,756 on 5 Dec to 288,299 on 6 Dec and has eased further to 279,736 by 9 Dec. It is down 28,343 (&minus;9.2% MTD), the largest drag in the portfolio, though still at 112% of budget. Unique payers rose to a record 3.06M in November, so the OpCo should confirm whether this is a data refresh, a dormancy clean-up or genuine churn.</div>
+        <span class="cb-chip">&minus;28.3K MTD &middot; 112% of budget</span>
+      </div>
+      <div class="cb-card w">
+        <div class="cb-top"><span class="cb-badge bw">Watch</span><span class="cb-mkt">Zambia</span></div>
+        <div class="cb-title">Zambia recovering from its early-month dip</div>
+        <div class="cb-body">Down 9,074 (&minus;2.8% MTD) to 313,185, an improvement on the &minus;13.6K reading at 6 Dec. The pattern matches October, when Zambia dipped mid-month and then closed November at 322,259. It needs 6.8K more to return above budget.</div>
+        <span class="cb-chip">&minus;9.1K MTD &middot; 98% of budget</span>
+      </div>
+      <div class="cb-card r">
+        <div class="cb-top"><span class="cb-badge br">Urgent</span><span class="cb-mkt">Benin</span></div>
+        <div class="cb-title">Benin declining for a second month</div>
+        <div class="cb-body">Down 10,523 (&minus;6.9% MTD) to 141,342, its lowest level since May, following a 4.4% decline in November. Benin was the only material market to decline in November and is now at 57% of budget. A recovery plan is needed from the OpCo.</div>
+        <span class="cb-chip">&minus;10.5K MTD &middot; 57% of budget</span>
+      </div>
+      <div class="cb-card g">
+        <div class="cb-top"><span class="cb-badge bg">Positive</span><span class="cb-mkt">Congo-Brazzaville &middot; eSwatini &middot; Ghana</span></div>
+        <div class="cb-title">Congo-B leads December growth</div>
+        <div class="cb-body">Congo-Brazzaville +9,958 (+14.0%) to 80,982, the largest gain in the portfolio and now 137% of budget. eSwatini +5,147 (+21.9%) to 28,628, its highest reading of the year, though the size of the move on a small base needs confirmation. Ghana +4,816 (+1.4%) to 344,024, at 115% of budget.</div>
+        <span class="cb-chip">CB +10.0K &middot; ES +5.1K &middot; GH +4.8K</span>
+      </div>
+    </div>
+  </div>
+  <div class="yellow-rule"></div>
+
+  <div class="section">
+    <div class="panel-hd">
+      <div class="panel-title"><span class="panel-rule"></span>Market detail: November end vs December MTD</div>
+      <div class="legend-inline">
+        <span><span class="seg-pip" style="background:#1a7a3c"></span>Scale</span>
+        <span><span class="seg-pip" style="background:#b87d00"></span>Build</span>
+        <span><span class="seg-pip" style="background:#e53935"></span>Recovery</span>
+        <span><span style="display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;background:var(--yellow);color:var(--navy);border-radius:3px;font-size:11px;margin-right:4px;">&#9733;</span>Above annual budget</span>
+      </div>
+    </div>
+    <div class="tbl-scroll">
+    <table class="tbl" style="table-layout:fixed;min-width:560px;">
+      <thead><tr>
+        <th style="text-align:left;width:190px;">Market</th>
+        <th style="width:58px;text-align:center;">Trend</th>
+        <th style="width:86px;">Nov '26</th>
+        <th style="width:86px;">Dec MTD</th>
+        <th style="width:56px;">MTD%</th>
+        <th style="width:54px;">Ach%</th>
+      </tr></thead>
+      <tbody id="t1body"></tbody>
+    </table>
+    </div>
+    <div class="chart-note" style="margin-top:8px;">Trend line: August, September, October and November month-end closes, then December MTD. Dates in amber are older than 9 Dec.</div>
+  </div>
+
+  <div class="detail-row">
+    <div class="detail-panel">
+      <div class="panel-title"><span class="panel-rule"></span>MTD impact vs November end</div>
+      <div class="sub-lbl">Growth drivers</div><div id="pos1"></div>
+      <div class="sub-lbl">Drag on portfolio</div><div id="neg1"></div>
+    </div>
+    <div class="detail-panel">
+      <div class="panel-title"><span class="panel-rule"></span>Top 5 by portfolio share: December MTD</div>
+      <div id="contrib1" style="margin-top:10px;"></div>
+    </div>
+  </div>
+
+  <div class="rpt-footer">
+    <span>MAB Performance &middot; MTD December 2026 &middot; Confidential</span>
+    <span><span class="mtn-tag">MoMo by MTN</span> &middot; Page 1 of 3</span>
+  </div>
+</div>
+</div>
+
+<!-- ================= TAB 2: MONTH ON MONTH ================= -->
+<div id="p2" class="page">
+<div class="report">
+  <div class="rpt-header">
+    <div>
+      <h1>Month on Month</h1>
+      <div class="rpt-header-sub">Monthly Active Base &middot; MoMo by MTN &middot; 13 Operating Companies</div>
+    </div>
+    <div class="rpt-header-right">
+      <div class="rpt-period">Reporting period</div>
+      <div class="rpt-edition">October vs November 2026</div>
+      <div class="rpt-edition-sub">End of month actuals &middot; achievement vs annual budget</div>
+    </div>
+  </div>
+  <div class="yellow-rule"></div>
+
+  <div class="kpi-strip">
+    <div class="kpi">
+      <div class="kpi-lbl">Group MAB: November close</div>
+      <div class="kpi-val">2.682M</div>
+      <div class="kpi-sub up">&#9650; +140.1K (+5.5%) vs October end</div>
+      <div class="kpi-bar"><div class="kpi-fill" style="width:96%;background:var(--green);"></div></div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-lbl">Budget achievement</div>
+      <div class="kpi-val">96%</div>
+      <div class="kpi-sub up">&#9650; 2026 high, from 91% at October close</div>
+      <div class="kpi-bar"><div class="kpi-fill" style="width:96%;background:var(--green);"></div></div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-lbl">Markets growing MoM</div>
+      <div class="kpi-val">11 / 13</div>
+      <div class="kpi-sub up">Target met &middot; only Benin and Nigeria declined</div>
+      <div class="kpi-bar"><div class="kpi-fill" style="width:85%;background:var(--green);"></div></div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-lbl">Markets above budget</div>
+      <div class="kpi-val">8 / 13</div>
+      <div class="kpi-sub up">Up from 5 at October close</div>
+      <div class="kpi-bar"><div class="kpi-fill" style="width:62%;background:var(--yellow);"></div></div>
+    </div>
+  </div>
+
+  <div class="callout-band">
+    <div class="cb-label">November 2026: month end result</div>
+    <div class="cb-grid">
+      <div class="cb-card g">
+        <div class="cb-top"><span class="cb-badge bg">Milestone</span><span class="cb-mkt">Portfolio</span></div>
+        <div class="cb-title">Largest monthly gain of 2026</div>
+        <div class="cb-body">November closes at 2,682,025, +140,123 (+5.5%) vs October end. This is more than double October's gain of 67.5K and the strongest month of the year by a wide margin. Budget achievement reaches 96%, the highest close of 2026.</div>
+        <span class="cb-chip">+140.1K MoM &middot; 96% of budget</span>
+      </div>
+      <div class="cb-card g">
+        <div class="cb-top"><span class="cb-badge bg">Milestone</span><span class="cb-mkt">Portfolio</span></div>
+        <div class="cb-title">Breadth target of 11/13 met for the first time</div>
+        <div class="cb-body">Eleven of 13 markets grew in November, with only Benin and Nigeria declining. Eight markets closed above annual budget, up from five at the October close: South Sudan, Uganda, Congo-Brazzaville, Rwanda, Ghana, Cameroon, Liberia and Zambia.</div>
+        <span class="cb-chip">11/13 growing &middot; 8/13 above budget</span>
+      </div>
+      <div class="cb-card g">
+        <div class="cb-top"><span class="cb-badge bg">Positive</span><span class="cb-mkt">Uganda &middot; Cameroon</span></div>
+        <div class="cb-title">Uganda and Cameroon deliver 61% of growth</div>
+        <div class="cb-body">Uganda +49,752 (+19.3%) to 308,079, crossing 300K for the first time and closing at 123% of budget. Cameroon +35,732 (+8.2%) to 469,458, its largest monthly gain of the year. Together they add 85.5K of the group's 140.1K.</div>
+        <span class="cb-chip">UG +49.8K &middot; CMR +35.7K</span>
+      </div>
+      <div class="cb-card g">
+        <div class="cb-top"><span class="cb-badge bg">Positive</span><span class="cb-mkt">Zambia &middot; Congo-Brazzaville</span></div>
+        <div class="cb-title">Zambia back above budget, Congo-B accelerates</div>
+        <div class="cb-body">Zambia +21,763 (+7.2%) to 322,259, recovering October's decline and closing at 101% of budget. Congo-Brazzaville +13,105 (+22.6%) to 71,024, its fourth consecutive month of growth, and now 120% of budget, up from 61% in July.</div>
+        <span class="cb-chip">ZA +21.8K &middot; CB +13.1K</span>
+      </div>
+      <div class="cb-card r">
+        <div class="cb-top"><span class="cb-badge br">Urgent</span><span class="cb-mkt">Benin</span></div>
+        <div class="cb-title">Benin the only material decline</div>
+        <div class="cb-body">Down 6,966 (&minus;4.4%) to 151,865, against the trend of a strong month across the portfolio. Benin closes at 61% of budget and the decline has continued into December (&minus;6.9% MTD). The P2P merchant migration blueprint has not yet translated into active base growth.</div>
+        <span class="cb-chip">&minus;7.0K MoM &middot; 61% of budget</span>
+      </div>
+      <div class="cb-card w">
+        <div class="cb-top"><span class="cb-badge bw">Validate</span><span class="cb-mkt">South Sudan &middot; eSwatini</span></div>
+        <div class="cb-title">Sustained large moves on small bases</div>
+        <div class="cb-body">South Sudan +24.7% (13,344 to 16,645), its fourth consecutive month above 20%, and now 139% of a 12K budget. eSwatini +10.0% to 23,481, accelerating to +21.9% in December MTD. Both are encouraging but should be confirmed before use in forward projections.</div>
+        <span class="cb-chip">SS +3.3K &middot; ES +2.1K</span>
+      </div>
+    </div>
+  </div>
+  <div class="yellow-rule"></div>
+
+  <div class="section">
+    <div class="panel-hd">
+      <div class="panel-title"><span class="panel-rule"></span>Market detail: October end vs November end</div>
+      <div class="legend-inline">
+        <span><span class="seg-pip" style="background:#1a7a3c"></span>Scale</span>
+        <span><span class="seg-pip" style="background:#b87d00"></span>Build</span>
+        <span><span class="seg-pip" style="background:#e53935"></span>Recovery</span>
+        <span><span style="display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;background:var(--yellow);color:var(--navy);border-radius:3px;font-size:11px;margin-right:4px;">&#9733;</span>Above annual budget</span>
+      </div>
+    </div>
+    <div class="tbl-scroll">
+    <table class="tbl" style="table-layout:fixed;min-width:560px;">
+      <thead><tr>
+        <th style="text-align:left;width:190px;">Market</th>
+        <th style="width:58px;text-align:center;">Trend</th>
+        <th style="width:86px;">Oct '26</th>
+        <th style="width:86px;">Nov '26</th>
+        <th style="width:56px;">MoM%</th>
+        <th style="width:54px;">Ach%</th>
+      </tr></thead>
+      <tbody id="t2body"></tbody>
+    </table>
+    </div>
+    <div class="chart-note" style="margin-top:8px;">Trend line: July to November month-end closes.</div>
+  </div>
+
+  <div class="detail-row">
+    <div class="detail-panel">
+      <div class="panel-title"><span class="panel-rule"></span>MoM impact vs October end</div>
+      <div class="sub-lbl">Growth drivers</div><div id="pos2"></div>
+      <div class="sub-lbl">Drag on portfolio</div><div id="neg2"></div>
+    </div>
+    <div class="detail-panel">
+      <div class="panel-title"><span class="panel-rule"></span>Top 5 by portfolio share: November end</div>
+      <div id="contrib2" style="margin-top:10px;"></div>
+    </div>
+  </div>
+
+  <div class="rpt-footer">
+    <span>MAB Performance &middot; Month on Month &middot; November 2026 &middot; Confidential</span>
+    <span><span class="mtn-tag">MoMo by MTN</span> &middot; Page 2 of 3</span>
+  </div>
+</div>
+</div>
+
+<!-- ================= TAB 3: UNIQUE PAYERS ================= -->
+<div id="p3" class="page">
+<div class="report">
+  <div class="rpt-header">
+    <div>
+      <h1>Monthly Active Users: Unique Payers (C2B)</h1>
+      <div class="rpt-header-sub">MoMo by MTN &middot; 12 Operating Companies &middot; November 2026 (9 markets reporting)</div>
+    </div>
+    <div class="rpt-header-right">
+      <div class="rpt-period">Reporting period</div>
+      <div class="rpt-edition">October vs November 2026</div>
+      <div class="rpt-edition-sub">Rwanda, Liberia and Benin pending</div>
+    </div>
+  </div>
+  <div class="yellow-rule"></div>
+  <div class="caveat"><b>Like-for-like view.</b> Rwanda (no data since July), Liberia (since August) and Benin (November) are pending, so a full 12-market group total cannot be published. Group figures on this tab use the 9 markets with a complete January to November series. Ghana and South Africa August figures have now been received, and Ghana's August is restated to 3,525,610.</div>
+
+  <div class="kpi-strip">
+    <div class="kpi">
+      <div class="kpi-lbl">Unique payers: Nov '26 (9 markets)</div>
+      <div class="kpi-val">10.51M</div>
+      <div class="kpi-sub up">&#9650; +80.9K (+0.8%) vs October</div>
+      <div class="kpi-bar"><div class="kpi-fill" style="width:72%;background:var(--green);"></div></div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-lbl">Growth since January (9 markets)</div>
+      <div class="kpi-val">+29.8%</div>
+      <div class="kpi-sub up">8.10M to 10.51M (+2.42M)</div>
+      <div class="kpi-bar"><div class="kpi-fill" style="width:80%;background:var(--green);"></div></div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-lbl">Growing Nov (9 markets)</div>
+      <div class="kpi-val">6 / 9</div>
+      <div class="kpi-sub mu">Cameroon, South Africa, Nigeria declined</div>
+      <div class="kpi-bar"><div class="kpi-fill" style="width:67%;background:var(--yellow);"></div></div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-lbl">Data pending</div>
+      <div class="kpi-val">3 mkts</div>
+      <div class="kpi-sub dn">Rwanda (since Jul) &middot; Liberia (since Aug) &middot; Benin (Nov)</div>
+      <div class="kpi-bar"><div class="kpi-fill" style="width:25%;background:var(--red);"></div></div>
+    </div>
+  </div>
+
+  <div class="callout-band">
+    <div class="cb-label">November 2026: unique payers</div>
+    <div class="cb-grid">
+      <div class="cb-card g">
+        <div class="cb-top"><span class="cb-badge bg">Milestone</span><span class="cb-mkt">Ghana</span></div>
+        <div class="cb-title">Ghana reaches 3.8M, its highest of the year</div>
+        <div class="cb-body">Up 104.6K (+2.8%) to 3,800,008, the largest gain of any market, following +169.8K in October. Ghana has restated August to 3,525,610, resolving the validation query on the 6.30M figure and completing its series. Ghana is up 7.8% since August.</div>
+        <span class="cb-chip">3.80M &middot; +104.6K MoM</span>
+      </div>
+      <div class="cb-card w">
+        <div class="cb-top"><span class="cb-badge bw">Watch</span><span class="cb-mkt">Portfolio</span></div>
+        <div class="cb-title">Growth slows sharply in November</div>
+        <div class="cb-body">The 9 reporting markets grew 0.8% in November, after +4.0% in August, +5.4% in September and +4.3% in October. Ghana and Uganda added 149.9K, but Cameroon and South Africa together gave back 89.5K. This is the slowest month since July.</div>
+        <span class="cb-chip">+80.9K MoM &middot; 6/9 growing</span>
+      </div>
+      <div class="cb-card g">
+        <div class="cb-top"><span class="cb-badge bg">Positive</span><span class="cb-mkt">Uganda</span></div>
+        <div class="cb-title">Uganda payers at a record 3.06M</div>
+        <div class="cb-body">Up 45.3K (+1.5%) to 3,060,202, recovering a small October dip and setting a new high. This contrasts with Uganda's 9.2% MAB decline in December MTD. Strong payer numbers support the case that the December MAB step-down needs validating before it is treated as churn.</div>
+        <span class="cb-chip">3.06M &middot; +45.3K MoM</span>
+      </div>
+      <div class="cb-card w">
+        <div class="cb-top"><span class="cb-badge bw">Watch</span><span class="cb-mkt">Cameroon &middot; South Africa</span></div>
+        <div class="cb-title">Cameroon and South Africa reverse October gains</div>
+        <div class="cb-body">Cameroon down 67.3K (&minus;2.7%) to 2,395,300 after a record October of 2,462,600 (+10.1%), while its MAB grew 8.2% in November. South Africa down 22.2K (&minus;8.6%) to 236,800, its lowest since June, despite MAB growth of 3.1%. Both divergences are worth a conversation with the OpCos.</div>
+        <span class="cb-chip">CMR &minus;67.3K &middot; RSA &minus;22.2K</span>
+      </div>
+      <div class="cb-card g">
+        <div class="cb-top"><span class="cb-badge bg">Positive</span><span class="cb-mkt">Zambia &middot; Cote d'Ivoire &middot; eSwatini</span></div>
+        <div class="cb-title">Steady growth in smaller markets</div>
+        <div class="cb-body">Zambia at 119,471, up 29.7% since August and its highest of the year. Cote d'Ivoire at 218,975, up 25.0% since August, though MAB remains at 55% of budget, so payer growth is not yet converting. eSwatini at 173,400, its highest of the year. Benin reached 1.22M in October before November data was delayed.</div>
+        <span class="cb-chip">ZA 119K &middot; CDI 219K &middot; ES 173K</span>
+      </div>
+      <div class="cb-card r">
+        <div class="cb-top"><span class="cb-badge br">Urgent</span><span class="cb-mkt">Rwanda &middot; Liberia &middot; Benin &middot; Nigeria</span></div>
+        <div class="cb-title">No full group total since July</div>
+        <div class="cb-body">Rwanda, the largest unique payer market (4.24M in July, 29% of the group), has not submitted for four months. Liberia has not submitted since August and Benin's November is outstanding. Nigeria's readings (8, 300, 3) are too erratic to interpret.</div>
+        <span class="cb-chip">Last complete month: July 2026</span>
+      </div>
+    </div>
+  </div>
+  <div class="yellow-rule"></div>
+
+  <div class="section">
+    <div class="panel-title" style="margin-bottom:10px;"><span class="panel-rule"></span>Unique payers trend: 9 reporting markets, January to November 2026</div>
+    <div class="chart-note">Like-for-like total of Cameroon, Congo-Brazzaville, Cote d'Ivoire, eSwatini, Ghana, Nigeria, South Africa, Uganda and Zambia. Excludes Rwanda, Liberia and Benin.</div>
+    <div style="position:relative;height:190px;"><canvas id="trendChart"></canvas></div>
+  </div>
+
+  <div class="up-body">
+    <div class="up-panel">
+      <div class="panel-title" style="margin-bottom:12px;"><span class="panel-rule"></span>Market performance: unique payers</div>
+      <div class="tbl-scroll">
+      <table class="tbl" style="table-layout:fixed;min-width:480px;">
+        <thead><tr>
+          <th style="text-align:left;width:128px;">Market</th>
+          <th style="width:64px;">Aug '26</th>
+          <th style="width:64px;">Sep '26</th>
+          <th style="width:64px;">Oct '26</th>
+          <th style="width:70px;">Nov '26</th>
+          <th style="width:58px;">MoM%</th>
+        </tr></thead>
+        <tbody id="upBody"></tbody>
+      </table>
+      </div>
+      <div class="chart-note" style="margin-top:8px;">MoM% is October to November.</div>
+    </div>
+    <div class="up-panel">
+      <div class="panel-title" style="margin-bottom:8px;"><span class="panel-rule"></span>MoM % Oct to Nov: reporting markets</div>
+      <div class="legend-row">
+        <span><span class="ldot" style="background:var(--green);"></span>Growth</span>
+        <span><span class="ldot" style="background:var(--red);"></span>Decline</span>
+      </div>
+      <div class="chart-note">Nigeria (&minus;99.0%, 300 to 3) excluded from chart for scale</div>
+      <div style="position:relative;height:250px;"><canvas id="momChart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="rpt-footer">
+    <span>Monthly Active Users &middot; Unique Payers (C2B) &middot; November 2026 (Partial) &middot; Confidential</span>
+    <span><span class="mtn-tag">MoMo by MTN</span> &middot; Page 3 of 3</span>
+  </div>
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+function show(id,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ---- MAB DATA (display order) ---- */
+const mkts=['Nigeria','South Africa','Liberia','Congo-Brazzaville','Benin',"Cote d'Ivoire",'Ghana','Cameroon','South Sudan','eSwatini','Uganda','Zambia','Rwanda'];
+const bud=[127000,38973,34623,59000,250020,305000,300000,417702,12000,30959,250000,320000,648065];
+const jul=[234,31303,32238,36057,147059,173966,297200,422937,4781,19289,209162,297759,694765];
+const aug=[182,30231,32314,44125,151081,167567,304265,434669,6463,20095,221255,306665,705779];
+const sep=[272,30231,31823,50962,154589,168631,323818,444846,10241,20782,205017,318574,714634];
+const oct=[7,34118,34572,57919,158831,166733,329852,433726,13344,21344,258327,300496,732633];
+const nov=[4,35191,35319,71024,151865,168189,339208,469458,16645,23481,308079,322259,741303];
+const mtd=[1,35530,36091,80982,141342,167187,344024,471207,16703,28628,279736,313185,739709];
+const updDec=['9 Dec','2 Dec','9 Dec','9 Dec','9 Dec','6 Dec','9 Dec','7 Dec','1 Dec','9 Dec','9 Dec','9 Dec','9 Dec'];
+
+const segCol={'Rwanda':'#1a7a3c','Cameroon':'#1a7a3c','Ghana':'#1a7a3c',"Cote d'Ivoire":'#b87d00','Benin':'#b87d00','Nigeria':'#e53935','Zambia':'#e53935','Liberia':'#e53935','Uganda':'#e53935'};
+const f=n=>n.toLocaleString('en-US');
+const pct=(a,b)=>((b-a)/a*100).toFixed(1);
+const sum=a=>a.reduce((x,y)=>x+y,0);
+function achDisp(v,b){const raw=v/b*100;const r=Math.round(raw);return (raw<100&&r>=100)?raw.toFixed(1):String(r);}
+function achCls(v,b){const raw=v/b*100;return raw>=100?'ach-ok':raw>=80?'ach-md':'ach-lo';}
+function sgn(p){return (p>0?'+':p<0?'&minus;':'')+Math.abs(p).toFixed(1)+'%';}
+
+function spark(data){
+  const W=56,H=22,P=3,mn=Math.min(...data),mx=Math.max(...data),rng=mx-mn||1;
+  const pts=data.map((v,i)=>{const x=P+(i/(data.length-1))*(W-P*2);const y=H-P-((v-mn)/rng)*(H-P*2);return x.toFixed(1)+','+y.toFixed(1);});
+  const last=data[data.length-1],prev=data[data.length-2];
+  const col=last>prev?'#1a7a3c':last<prev?'#e53935':'#8899bb';
+  const[lx,ly]=pts[pts.length-1].split(',');
+  return`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="overflow:visible"><polyline points="${pts.join(' ')}" fill="none" stroke="${col}" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${lx}" cy="${ly}" r="2.5" fill="${col}"/></svg>`;
+}
+
+function buildMab(o){
+  const tbody=document.getElementById(o.body);
+  const ranked=mkts.map((m,i)=>i).sort((a,b)=>o.cur[b]-o.cur[a]);
+  ranked.forEach((i,ri)=>{
+    const above=o.cur[i]/bud[i]>=1;
+    const p=parseFloat(pct(o.base[i],o.cur[i]));
+    const pip=segCol[mkts[i]]||'#b0b8c8';
+    const badge=o.validate.includes(mkts[i])?'<span class="val-badge">Validate</span>':'';
+    const date=o.dates?`<span class="mkt-date${o.latest&&o.dates[i]!==o.latest?' old':''}">${o.dates[i]}</span>`:'';
+    const curCol=o.cur[i]>o.base[i]?'var(--green)':o.cur[i]<o.base[i]?'var(--red)':'var(--navy)';
+    const pCls=p>0?'up':p<0?'dn':'mu';
+    const tr=document.createElement('tr');
+    tr.innerHTML=`
+      <td>${above?'<span class="rank-s">&#9733;</span>':`<span class="rank-n">${ri+1}</span>`}&nbsp;<span class="seg-pip" style="background:${pip}"></span><span class="mkt-name">${mkts[i]}</span>${badge}${date}</td>
+      <td style="text-align:center;">${spark(o.spark.map(a=>a[i]))}</td>
+      <td class="col-base">${f(o.base[i])}</td>
+      <td style="font-weight:600;color:${curCol};">${f(o.cur[i])}</td>
+      <td class="${pCls}">${sgn(p)}</td>
+      <td><span class="${achCls(o.cur[i],bud[i])}">${achDisp(o.cur[i],bud[i])}%</span></td>`;
+    tbody.appendChild(tr);
+  });
+  const gB=sum(o.base),gC=sum(o.cur),gBud=sum(bud),gp=parseFloat(pct(gB,gC));
+  const tot=document.createElement('tr');tot.className='tot-row';
+  tot.innerHTML=`<td colspan="2">Group total</td><td class="col-base">${f(gB)}</td><td class="${gp>=0?'up':'dn'}">${f(gC)}</td><td class="${gp>=0?'up':'dn'}">${sgn(gp)}</td><td><span class="${achCls(gC,gBud)}">${achDisp(gC,gBud)}%</span></td>`;
+  tbody.appendChild(tot);
+
+  const imp=mkts.map((m,i)=>({m,d:o.cur[i]-o.base[i],p:parseFloat(pct(o.base[i],o.cur[i]))}));
+  document.getElementById(o.pos).innerHTML=imp.filter(x=>x.d>0).sort((a,b)=>b.d-a.d).map(x=>`<div class="impact-row pos"><span class="impact-mkt">${x.m}</span><span class="impact-val pos">+${f(x.d)}<span class="impact-pct">(${sgn(x.p)})</span></span></div>`).join('');
+  const negs=imp.filter(x=>x.d<0).sort((a,b)=>a.d-b.d).map(x=>`<div class="impact-row neg"><span class="impact-mkt">${x.m}</span><span class="impact-val neg">&minus;${f(Math.abs(x.d))}<span class="impact-pct">(${sgn(x.p)})</span></span></div>`);
+  const flats=imp.filter(x=>x.d===0).map(x=>`<div class="impact-row flat"><span class="impact-mkt">${x.m}</span><span class="impact-val flat">0<span class="impact-pct">(flat)</span></span></div>`);
+  document.getElementById(o.neg).innerHTML=negs.concat(flats).join('');
+
+  const top5=mkts.map((m,i)=>({m,v:o.cur[i],p:(o.cur[i]/gC*100)})).sort((a,b)=>b.v-a.v).slice(0,5);
+  const fills=['#0A1628','#FFCB00','#0A1628','#FFCB00','#0A1628'];
+  const txts=['#FFCB00','#0A1628','#FFCB00','#0A1628','#FFCB00'];
+  document.getElementById(o.contrib).innerHTML=top5.map((d,k)=>{
+    const w=(d.p/top5[0].p*100).toFixed(0);
+    return`<div class="contrib-row"><div class="contrib-name">${k===0?'&#9733; '+d.m:d.m}</div><div class="contrib-wrap"><div class="contrib-fill" style="width:${w}%;background:${fills[k]};"><span style="font-size:11px;font-weight:600;color:${txts[k]};">${d.p.toFixed(1)}%</span></div></div></div>`;
+  }).join('');
+}
+
+/* Tab 1: Nov end vs Dec MTD, trend Aug to Dec MTD */
+buildMab({body:'t1body',base:nov,cur:mtd,spark:[aug,sep,oct,nov,mtd],dates:updDec,latest:'9 Dec',validate:['Uganda','South Sudan','eSwatini'],pos:'pos1',neg:'neg1',contrib:'contrib1'});
+/* Tab 2: Oct end vs Nov end, trend Jul to Nov */
+buildMab({body:'t2body',base:oct,cur:nov,spark:[jul,aug,sep,oct,nov],dates:null,validate:['South Sudan','eSwatini'],pos:'pos2',neg:'neg2',contrib:'contrib2'});
+
+/* ---- UNIQUE PAYERS (C2B), Jan to Nov 2026; null = not received ---- */
+const UP={
+  'Nigeria':          [2218,2603,1098,467,280,354,338,232,8,300,3],
+  'South Africa':     [240436,239346,255600,242516,244467,230887,246811,248146,242624,259036,236800],
+  'Liberia':          [37341,38210,39203,40105,50213,40212,43937,39655,null,null,null],
+  'Congo-Brazzaville':[442021,450260,467600,476108,513538,512757,517621,531023,507531,494546,508570],
+  'Benin':            [1013071,954866,1030784,1030381,1076152,1098965,1149256,1167989,1188595,1221000,null],
+  "Cote d'Ivoire":    [154824,169733,192220,229900,201815,186496,166847,175164,197520,216187,218975],
+  'Ghana':            [3045387,3047953,3318419,3318241,3402441,3402213,3457335,3525610,3525566,3695400,3800008],
+  'Cameroon':         [2022194,1972912,2149863,2091143,2122074,2013443,2046375,2105289,2236925,2462600,2395300],
+  'eSwatini':         [154738,160763,165740,166529,161498,153777,157689,163855,164043,171700,173400],
+  'Uganda':           [1970861,2398746,2487844,2524000,2560939,2456548,2439134,2647906,3026538,3014895,3060202],
+  'Zambia':           [64110,56960,71833,76083,91562,108768,88972,92095,98176,117126,119471],
+  'Rwanda':           [3943970,3857575,4052152,4073850,4132153,4152114,4242291,null,null,null,null]
+};
+const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov'];
+const LFL=Object.keys(UP).filter(n=>UP[n].every(v=>v!=null));
+const lflTot=MONTHS.map((_,k)=>sum(LFL.map(n=>UP[n][k])));
+
+function fmtU(n){if(n>=1e6)return(n/1e6).toFixed(2)+'M';if(n>=1e3)return(n/1e3).toFixed(1)+'K';return n.toLocaleString('en-US');}
+const pend='<span class="pend-badge">Pending</span>';
+const cellU=v=>v==null?pend:fmtU(v);
+
+const upBody=document.getElementById('upBody');
+const latest=n=>{const a=UP[n];for(let k=a.length-1;k>=0;k--){if(a[k]!=null)return a[k];}return 0;};
+Object.keys(UP).sort((a,b)=>{
+  const an=UP[a][10]!=null,bn=UP[b][10]!=null;
+  if(an!==bn)return an?-1:1;
+  return latest(b)-latest(a);
+}).forEach(n=>{
+  const a=UP[n];
+  let mom='<span class="mu">n/a</span>';
+  if(a[9]!=null&&a[10]!=null){const p=parseFloat(pct(a[9],a[10]));mom=`<span class="${p>=0?'up':'dn'}">${sgn(p)}</span>`;}
+  const tr=document.createElement('tr');
+  tr.innerHTML=`<td><span class="seg-pip" style="background:${segCol[n]||'#b0b8c8'}"></span><span class="mkt-name">${n}</span></td><td class="col-base">${cellU(a[7])}</td><td class="col-base">${cellU(a[8])}</td><td>${cellU(a[9])}</td><td style="font-weight:600;">${cellU(a[10])}</td><td>${mom}</td>`;
+  upBody.appendChild(tr);
+});
+const totU=document.createElement('tr');totU.className='tot-row';
+const gp3=parseFloat(pct(lflTot[9],lflTot[10]));
+totU.innerHTML=`<td>${LFL.length} reporting markets</td><td>${fmtU(lflTot[7])}</td><td>${fmtU(lflTot[8])}</td><td>${fmtU(lflTot[9])}</td><td>${fmtU(lflTot[10])}</td><td class="${gp3>=0?'up':'dn'}">${sgn(gp3)}</td>`;
+upBody.appendChild(totU);
+
+if(window.Chart){
+new Chart(document.getElementById('trendChart'),{
+  type:'line',
+  data:{labels:MONTHS,
+    datasets:[{data:lflTot,borderWidth:2.5,pointRadius:MONTHS.map((_,k)=>k===10?5:3),pointBackgroundColor:'#1a7a3c',pointBorderColor:'#1a7a3c',fill:false,tension:0.3,borderColor:'#1a7a3c'}]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>(ctx.raw/1e6).toFixed(2)+'M'}}},scales:{x:{grid:{display:false},ticks:{font:{size:10},color:'#8899bb'}},y:{grid:{color:'rgba(10,22,40,.05)'},ticks:{font:{size:10},color:'#8899bb',callback:v=>(v/1e6).toFixed(1)+'M'},min:7500000,max:11000000}}}
+});
+const momData=LFL.filter(n=>n!=='Nigeria').map(n=>({n,v:parseFloat(pct(UP[n][9],UP[n][10]))})).sort((a,b)=>b.v-a.v);
+new Chart(document.getElementById('momChart'),{
+  type:'bar',
+  data:{labels:momData.map(x=>x.n),datasets:[{data:momData.map(x=>x.v),backgroundColor:momData.map(x=>x.v>=0?'#1a7a3c':'#e53935'),borderRadius:2}]},
+  options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>(ctx.raw>=0?'+':'')+ctx.raw+'%'}}},scales:{x:{grid:{color:'rgba(10,22,40,.05)'},ticks:{font:{size:10},color:'#8899bb',callback:v=>v+'%'}},y:{grid:{display:false},ticks:{font:{size:10},color:'#243751'}}}}
+});
+}
+</script>
+</body>
+</html>
